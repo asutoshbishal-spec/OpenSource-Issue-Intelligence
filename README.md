@@ -175,10 +175,8 @@ Issues are compared using TF-IDF (Term Frequency-Inverse Document Frequency) and
 
 ## License
 
-No open-source license has been selected yet.
-
-Do not assume this project is licensed for reuse or redistribution.
-License approval is pending.
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
 
 ## Contributing
 
