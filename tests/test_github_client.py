@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 from unittest.mock import Mock
@@ -8,7 +7,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from osii.github_client import GitHubClient, GitHubAPIError
+from osii.github_client import GitHubAPIError, GitHubClient
 
 
 def make_response(status_code=200, data=None, headers=None):
@@ -28,9 +27,10 @@ def test_parse_repository_owner_and_repo():
 
 
 def test_parse_repository_github_url_with_git_suffix():
-    assert GitHubClient.parse_repository(
-        "https://github.com/psf/requests.git/"
-    ) == ("psf", "requests")
+    assert GitHubClient.parse_repository("https://github.com/psf/requests.git/") == (
+        "psf",
+        "requests",
+    )
 
 
 def test_parse_repository_rejects_invalid_input():
@@ -47,10 +47,12 @@ def test_client_adds_token_header():
 def test_fetch_open_issues_excludes_pull_requests(monkeypatch):
     client = GitHubClient()
 
-    response = make_response(data=[
-        {"id": 1, "title": "Normal issue"},
-        {"id": 2, "title": "Pull request", "pull_request": {}},
-    ])
+    response = make_response(
+        data=[
+            {"id": 1, "title": "Normal issue"},
+            {"id": 2, "title": "Pull request", "pull_request": {}},
+        ]
+    )
 
     monkeypatch.setattr(client.session, "get", Mock(return_value=response))
 
@@ -64,9 +66,11 @@ def test_fetch_open_issues_excludes_pull_requests(monkeypatch):
 def test_fetch_open_issues_stops_after_short_page(monkeypatch):
     client = GitHubClient()
 
-    response = make_response(data=[
-        {"id": 1, "title": "First issue"},
-    ])
+    response = make_response(
+        data=[
+            {"id": 1, "title": "First issue"},
+        ]
+    )
 
     mock_get = Mock(return_value=response)
     monkeypatch.setattr(client.session, "get", mock_get)
@@ -84,11 +88,13 @@ def test_fetch_open_issues_stops_after_short_page(monkeypatch):
 
 def test_full_page_without_pull_requests_at_page_limit_is_incomplete(monkeypatch):
     client = GitHubClient()
-    response = make_response(data=[
-        {"id": 1, "title": "Issue 1"},
-        {"id": 2, "title": "Issue 2"},
-        {"id": 3, "title": "Issue 3"},
-    ])
+    response = make_response(
+        data=[
+            {"id": 1, "title": "Issue 1"},
+            {"id": 2, "title": "Issue 2"},
+            {"id": 3, "title": "Issue 3"},
+        ]
+    )
     monkeypatch.setattr(client.session, "get", Mock(return_value=response))
 
     issues, is_complete = client.fetch_open_issues(
@@ -101,10 +107,7 @@ def test_full_page_without_pull_requests_at_page_limit_is_incomplete(monkeypatch
 
 def test_full_raw_page_with_pull_requests_is_incomplete(monkeypatch):
     client = GitHubClient()
-    page_data = [
-        {"id": i, "title": f"Issue {i}"}
-        for i in range(1, 81)
-    ] + [
+    page_data = [{"id": i, "title": f"Issue {i}"} for i in range(1, 81)] + [
         {"id": i, "title": f"Pull request {i}", "pull_request": {}}
         for i in range(81, 101)
     ]
@@ -125,11 +128,13 @@ def test_full_raw_page_with_pull_requests_is_incomplete(monkeypatch):
 def test_short_final_page_is_complete(monkeypatch):
     client = GitHubClient()
     responses = [
-        make_response(data=[
-            {"id": 1, "title": "Issue 1"},
-            {"id": 2, "title": "Issue 2"},
-            {"id": 3, "title": "Issue 3"},
-        ]),
+        make_response(
+            data=[
+                {"id": 1, "title": "Issue 1"},
+                {"id": 2, "title": "Issue 2"},
+                {"id": 3, "title": "Issue 3"},
+            ]
+        ),
         make_response(data=[{"id": 4, "title": "Issue 4"}]),
     ]
     mock_get = Mock(side_effect=responses)
@@ -194,9 +199,7 @@ def test_fetch_open_issues_handles_http_errors(
 def test_fetch_open_issues_handles_network_error(monkeypatch):
     client = GitHubClient()
 
-    mock_get = Mock(
-        side_effect=requests.ConnectionError("Connection unavailable")
-    )
+    mock_get = Mock(side_effect=requests.ConnectionError("Connection unavailable"))
     monkeypatch.setattr(client.session, "get", mock_get)
 
     with pytest.raises(GitHubAPIError, match="Network error"):
@@ -234,10 +237,12 @@ def test_fetch_open_issues_incomplete_fetch_when_max_pages_hit(monkeypatch):
         params = kwargs.get("params", {})
         page = params.get("page", 1)
         if page <= 2:
-            return make_response(data=[
-                {"id": i, "title": f"Issue {i}"}
-                for i in range((page - 1) * 3 + 1, page * 3 + 1)
-            ])
+            return make_response(
+                data=[
+                    {"id": i, "title": f"Issue {i}"}
+                    for i in range((page - 1) * 3 + 1, page * 3 + 1)
+                ]
+            )
         return make_response(data=[])
 
     mock_get = Mock(side_effect=full_page_response)
@@ -257,10 +262,12 @@ def test_fetch_open_issues_incomplete_fetch_when_max_pages_hit(monkeypatch):
 def test_fetch_open_issues_complete_fetch_with_fewer_issues(monkeypatch):
     client = GitHubClient()
 
-    response = make_response(data=[
-        {"id": 1, "title": "Issue 1"},
-        {"id": 2, "title": "Issue 2"},
-    ])
+    response = make_response(
+        data=[
+            {"id": 1, "title": "Issue 1"},
+            {"id": 2, "title": "Issue 2"},
+        ]
+    )
 
     mock_get = Mock(return_value=response)
     monkeypatch.setattr(client.session, "get", mock_get)

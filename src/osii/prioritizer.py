@@ -1,5 +1,4 @@
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .models import Issue
 
@@ -37,11 +36,11 @@ def calculate_priority(issue: Issue) -> float:
 
     # Age signal: older unresolved issues receive a modest increase
     if issue.created_at:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         created = issue.created_at
 
         if created.tzinfo is None:
-            created = created.replace(tzinfo=timezone.utc)
+            created = created.replace(tzinfo=UTC)
 
         age_days = max((now - created).days, 0)
         score += min(age_days / 30, 10)

@@ -1,8 +1,7 @@
-
 import os
-import requests
 from typing import Any
 
+import requests
 
 GITHUB_API_BASE = "https://api.github.com"
 
@@ -14,11 +13,13 @@ class GitHubAPIError(Exception):
 class GitHubClient:
     def __init__(self, token: str | None = None):
         self.session = requests.Session()
-        self.session.headers.update({
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "OpenSource-Issue-Intelligence",
-        })
+        self.session.headers.update(
+            {
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "OpenSource-Issue-Intelligence",
+            }
+        )
 
         token = token or os.getenv("GITHUB_TOKEN")
         if token:
@@ -35,14 +36,11 @@ class GitHubClient:
         parts = value.split("/")
 
         if len(parts) != 2 or not all(parts):
-            raise ValueError(
-                "Enter a repository as owner/repo or a GitHub URL."
-            )
+            raise ValueError("Enter a repository as owner/repo or a GitHub URL.")
 
         owner, repo = parts
 
-        if repo.endswith(".git"):
-            repo = repo[:-4]
+        repo = repo.removesuffix(".git")
 
         if not owner or not repo:
             raise ValueError("Invalid GitHub repository.")
@@ -93,14 +91,10 @@ class GitHubClient:
                 ) from exc
 
             if response.status_code == 404:
-                raise GitHubAPIError(
-                    "Repository not found or not publicly accessible."
-                )
+                raise GitHubAPIError("Repository not found or not publicly accessible.")
 
             if response.status_code == 403:
-                remaining = response.headers.get(
-                    "X-RateLimit-Remaining", "unknown"
-                )
+                remaining = response.headers.get("X-RateLimit-Remaining", "unknown")
                 raise GitHubAPIError(
                     f"GitHub access denied or rate limit exceeded. "
                     f"Remaining requests: {remaining}."
@@ -129,14 +123,9 @@ class GitHubClient:
                 ) from exc
 
             if not isinstance(page_data, list):
-                raise GitHubAPIError(
-                    "Unexpected response format from GitHub."
-                )
+                raise GitHubAPIError("Unexpected response format from GitHub.")
 
-            issues.extend(
-                item for item in page_data
-                if "pull_request" not in item
-            )
+            issues.extend(item for item in page_data if "pull_request" not in item)
 
             if len(page_data) < per_page:
                 break

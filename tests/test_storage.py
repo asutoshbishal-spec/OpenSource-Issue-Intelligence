@@ -1,16 +1,14 @@
-
-import sys
-from pathlib import Path
-from datetime import datetime, timezone
 import sqlite3
+import sys
 import tempfile
+from pathlib import Path
+
 import pytest
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from osii.storage import IssueStorage
 from osii.models import Issue
+from osii.storage import IssueStorage
 
 
 def make_issue(**kwargs):
@@ -379,9 +377,7 @@ def test_complete_snapshot_failure_rolls_back_upserts_and_deletions(
                 return super().execute(sql, parameters)
 
             def commit(self):
-                raise sqlite3.OperationalError(
-                    "simulated commit failure"
-                )
+                raise sqlite3.OperationalError("simulated commit failure")
 
         monkeypatch.setattr(
             "osii.storage.sqlite3.connect",

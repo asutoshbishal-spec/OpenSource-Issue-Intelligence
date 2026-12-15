@@ -1,15 +1,13 @@
-
 import sys
-from pathlib import Path
-from unittest.mock import Mock, patch
 import tempfile
-import pytest
+from pathlib import Path
+from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from osii.analyzer import IssueAnalyzer
-from osii.storage import IssueStorage
 from osii.models import Issue
+from osii.storage import IssueStorage
 
 
 def make_issue(**kwargs):
@@ -89,7 +87,7 @@ def test_analyze_repository_fetches_and_analyzes_issues(monkeypatch):
         monkeypatch.setattr(
             analyzer.github,
             "fetch_open_issues",
-            Mock(return_value=(mock_issues_data, True))
+            Mock(return_value=(mock_issues_data, True)),
         )
 
         result = analyzer.analyze_repository("owner/repo", max_pages=1)
@@ -142,7 +140,7 @@ def test_analyze_repository_generates_insights(monkeypatch):
         monkeypatch.setattr(
             analyzer.github,
             "fetch_open_issues",
-            Mock(return_value=(mock_issues_data, True))
+            Mock(return_value=(mock_issues_data, True)),
         )
 
         result = analyzer.analyze_repository("owner/repo", max_pages=1)

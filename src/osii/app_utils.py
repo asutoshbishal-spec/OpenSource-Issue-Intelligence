@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import MutableMapping
 from datetime import datetime
-from typing import MutableMapping
 
 
 def parse_datetime(value: str | None) -> datetime | None:
@@ -27,10 +27,7 @@ def matches_issue_search(
         return True
 
     needle = query.casefold()
-    return any(
-        needle in (value or "").casefold()
-        for value in (title, body, labels)
-    )
+    return any(needle in (value or "").casefold() for value in (title, body, labels))
 
 
 def request_repository_deletion(

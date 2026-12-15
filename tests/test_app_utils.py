@@ -1,6 +1,6 @@
-
 import sys
 from pathlib import Path
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -63,19 +63,13 @@ def test_parse_datetime_with_invalid_string():
         ("", "", "bug, needs triage", "triage"),
     ],
 )
-def test_matches_issue_search_across_title_body_and_labels(
-    title, body, labels, query
-):
+def test_matches_issue_search_across_title_body_and_labels(title, body, labels, query):
     assert matches_issue_search(title, body, labels, query)
 
 
 def test_matches_issue_search_treats_special_characters_literally():
-    assert matches_issue_search(
-        "Support for .*+[x]? tokens", "", "", ".*+[x]?"
-    )
-    assert not matches_issue_search(
-        "Support for any tokens", "", "", ".*"
-    )
+    assert matches_issue_search("Support for .*+[x]? tokens", "", "", ".*+[x]?")
+    assert not matches_issue_search("Support for any tokens", "", "", ".*")
 
 
 def test_repository_deletion_confirmation_can_be_cancelled():

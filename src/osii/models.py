@@ -34,12 +34,15 @@ class Issue:
         reactions_data = data.get("reactions") or {}
 
         # Use total_count if present and is an integer
-        if "total_count" in reactions_data and isinstance(reactions_data["total_count"], int):
+        if "total_count" in reactions_data and isinstance(
+            reactions_data["total_count"], int
+        ):
             reaction_count = reactions_data["total_count"]
         else:
             # Otherwise, sum individual reaction keys (excluding url and total_count)
             reaction_count = sum(
-                value for key, value in reactions_data.items()
+                value
+                for key, value in reactions_data.items()
                 if key not in ("url", "total_count") and isinstance(value, int)
             )
 

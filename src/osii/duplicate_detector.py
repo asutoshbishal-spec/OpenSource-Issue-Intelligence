@@ -1,4 +1,3 @@
-
 import math
 import re
 from collections import Counter
@@ -34,10 +33,9 @@ def build_tfidf(documents: list[str]) -> list[dict[str, float]]:
 
         for term, count in term_counts.items():
             term_frequency = count / total_terms
-            inverse_document_frequency = math.log(
-                (1 + document_count) /
-                (1 + document_frequency[term])
-            ) + 1
+            inverse_document_frequency = (
+                math.log((1 + document_count) / (1 + document_frequency[term])) + 1
+            )
 
             vector[term] = term_frequency * inverse_document_frequency
 
@@ -56,13 +54,10 @@ def cosine_similarity(
 
     common_terms = set(vector_a) & set(vector_b)
 
-    dot_product = sum(
-        vector_a[term] * vector_b[term]
-        for term in common_terms
-    )
+    dot_product = sum(vector_a[term] * vector_b[term] for term in common_terms)
 
-    magnitude_a = math.sqrt(sum(value ** 2 for value in vector_a.values()))
-    magnitude_b = math.sqrt(sum(value ** 2 for value in vector_b.values()))
+    magnitude_a = math.sqrt(sum(value**2 for value in vector_a.values()))
+    magnitude_b = math.sqrt(sum(value**2 for value in vector_b.values()))
 
     if magnitude_a == 0 or magnitude_b == 0:
         return 0.0
@@ -91,13 +86,15 @@ def find_duplicate_candidates(
             similarity = cosine_similarity(vectors[i], vectors[j])
 
             if similarity >= threshold:
-                candidates.append({
-                    "issue_1": issues[i].number,
-                    "title_1": issues[i].title,
-                    "issue_2": issues[j].number,
-                    "title_2": issues[j].title,
-                    "similarity": round(similarity, 4),
-                })
+                candidates.append(
+                    {
+                        "issue_1": issues[i].number,
+                        "title_1": issues[i].title,
+                        "issue_2": issues[j].number,
+                        "title_2": issues[j].title,
+                        "similarity": round(similarity, 4),
+                    }
+                )
 
     return sorted(
         candidates,

@@ -1,10 +1,8 @@
-
 import json
 import sqlite3
 from pathlib import Path
 
 from .models import Issue
-
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parents[2] / "data" / "osii.db"
 
@@ -46,7 +44,9 @@ class IssueStorage:
             """)
         connection.close()
 
-    def save_issues(self, repo: str, issues: list[Issue], is_complete_fetch: bool = False) -> int:
+    def save_issues(
+        self, repo: str, issues: list[Issue], is_complete_fetch: bool = False
+    ) -> int:
         """
         Insert or update analyzed issues for a repository.
 
@@ -117,27 +117,27 @@ class IssueStorage:
                 if records:
                     connection.executemany(upsert_query, records)
 
-                # If this is a complete fetch, reconcile obsolete records
+                    # If this is a complete fetch, reconcile obsolete records
                 if is_complete_fetch:
                     # Get existing issue IDs for this repository
-                    existing_ids = set(
-                        row[0] for row in connection.execute(
+                    existing_ids = {
+                        row[0]
+                        for row in connection.execute(
                             "SELECT id FROM issues WHERE repo = ?",
-                            (repo,)
+                            (repo,),
                         ).fetchall()
-                    )
+                    }
 
                     # Find obsolete IDs (existing but not in current snapshot)
                     obsolete_ids = existing_ids - current_issue_ids
 
                     # Delete obsolete records for this repository only
                     if obsolete_ids:
-                        placeholders = ",".join("?" * len(obsolete_ids))
+                        placeholders = ",".join("?" for _ in obsolete_ids)
                         connection.execute(
                             f"DELETE FROM issues WHERE repo = ? AND id IN ({placeholders})",
-                            (repo, *obsolete_ids)
+                            (repo, *obsolete_ids),
                         )
-
                 # Commit transaction
                 connection.commit()
             except Exception:

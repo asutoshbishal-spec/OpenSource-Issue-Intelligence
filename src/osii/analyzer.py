@@ -1,12 +1,11 @@
-
 from collections import Counter
 from typing import Any
 
+from .classifier import classify_issues
+from .duplicate_detector import find_duplicate_candidates
 from .github_client import GitHubClient
 from .models import Issue
-from .classifier import classify_issues
 from .prioritizer import prioritize_issues
-from .duplicate_detector import find_duplicate_candidates
 from .storage import IssueStorage
 
 
@@ -30,10 +29,7 @@ class IssueAnalyzer:
             max_pages=max_pages,
         )
 
-        issues = [
-            Issue.from_github(item)
-            for item in raw_issues
-        ]
+        issues = [Issue.from_github(item) for item in raw_issues]
 
         classify_issues(issues)
         prioritize_issues(issues)

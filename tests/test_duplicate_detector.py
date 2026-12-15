@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -7,10 +6,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from osii.duplicate_detector import (
-    tokenize,
     build_tfidf,
     cosine_similarity,
     find_duplicate_candidates,
+    tokenize,
 )
 from osii.models import Issue
 
@@ -29,15 +28,22 @@ def make_issue(number, title, body=""):
 
 def test_tokenize_converts_text_to_lowercase_words():
     assert tokenize("Fix API_Error in Version 2.0!") == [
-        "fix", "api_error", "in", "version", "2", "0"
+        "fix",
+        "api_error",
+        "in",
+        "version",
+        "2",
+        "0",
     ]
 
 
 def test_build_tfidf_returns_one_vector_per_document():
-    vectors = build_tfidf([
-        "python error",
-        "python feature",
-    ])
+    vectors = build_tfidf(
+        [
+            "python error",
+            "python feature",
+        ]
+    )
 
     assert len(vectors) == 2
     assert "python" in vectors[0]
@@ -59,10 +65,13 @@ def test_cosine_similarity_of_identical_vectors_is_one():
 
 
 def test_cosine_similarity_of_unrelated_vectors_is_zero():
-    assert cosine_similarity(
-        {"python": 1.0},
-        {"database": 1.0},
-    ) == 0.0
+    assert (
+        cosine_similarity(
+            {"python": 1.0},
+            {"database": 1.0},
+        )
+        == 0.0
+    )
 
 
 def test_cosine_similarity_handles_empty_vectors():
@@ -85,9 +94,7 @@ def test_find_duplicate_candidates_detects_similar_issues():
 
 
 def test_find_duplicate_candidates_returns_empty_for_one_issue():
-    assert find_duplicate_candidates([
-        make_issue(1, "Application crash")
-    ]) == []
+    assert find_duplicate_candidates([make_issue(1, "Application crash")]) == []
 
 
 def test_find_duplicate_candidates_rejects_invalid_threshold():

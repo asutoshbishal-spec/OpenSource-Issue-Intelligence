@@ -1,7 +1,6 @@
-
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -37,8 +36,8 @@ def test_issue_creation_with_defaults():
 
 
 def test_issue_creation_with_all_fields():
-    created = datetime(2024, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
-    updated = datetime(2024, 1, 2, 12, 0, 0, tzinfo=timezone.utc)
+    created = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC)
+    updated = datetime(2024, 1, 2, 12, 0, 0, tzinfo=UTC)
 
     issue = Issue(
         id=1,

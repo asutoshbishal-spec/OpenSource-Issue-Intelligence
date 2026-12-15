@@ -1,25 +1,45 @@
-
 import re
 
 from .models import Issue
 
-
 CATEGORY_KEYWORDS = {
     "bug": [
-        "bug", "error", "exception", "crash", "broken",
-        "fails", "failure", "unexpected", "regression",
+        "bug",
+        "error",
+        "exception",
+        "crash",
+        "broken",
+        "fails",
+        "failure",
+        "unexpected",
+        "regression",
     ],
     "feature": [
-        "feature", "enhancement", "implement", "add support",
-        "request", "new functionality", "improve",
+        "feature",
+        "enhancement",
+        "implement",
+        "add support",
+        "request",
+        "new functionality",
+        "improve",
     ],
     "documentation": [
-        "documentation", "docs", "readme", "typo",
-        "tutorial", "guide", "example",
+        "documentation",
+        "docs",
+        "readme",
+        "typo",
+        "tutorial",
+        "guide",
+        "example",
     ],
     "question": [
-        "question", "how to", "how do i", "help",
-        "why does", "is it possible", "clarification",
+        "question",
+        "how to",
+        "how do i",
+        "help",
+        "why does",
+        "is it possible",
+        "clarification",
     ],
 }
 

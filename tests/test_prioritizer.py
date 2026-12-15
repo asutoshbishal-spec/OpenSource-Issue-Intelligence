@@ -1,7 +1,6 @@
-
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -61,9 +60,7 @@ def test_calculate_priority_caps_community_activity():
 
 
 def test_calculate_priority_includes_age_signal():
-    issue = make_issue(
-        created_at=datetime.now(timezone.utc) - timedelta(days=60)
-    )
+    issue = make_issue(created_at=datetime.now(UTC) - timedelta(days=60))
 
     assert calculate_priority(issue) == 2.0
 
@@ -74,7 +71,7 @@ def test_calculate_priority_caps_score_at_100():
         category="bug",
         comments=100,
         reactions=100,
-        created_at=datetime.now(timezone.utc) - timedelta(days=600),
+        created_at=datetime.now(UTC) - timedelta(days=600),
     )
 
     assert calculate_priority(issue) == 100.0
