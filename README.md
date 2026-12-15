@@ -1,5 +1,7 @@
 # OpenSource Issue Intelligence (OSII)
 
+[![OSII CI](https://github.com/asutoshbishal-spec/OpenSource-Issue-Intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/asutoshbishal-spec/OpenSource-Issue-Intelligence/actions/workflows/ci.yml)
+
 A Streamlit application for analyzing GitHub repository issues using transparent classification, priority scoring, and duplicate detection.
 
 ## Features
@@ -181,3 +183,17 @@ See the [LICENSE](LICENSE) file for details.
 ## Contributing
 
 This is a standalone project. For issues or improvements, please modify the code locally and run tests to verify changes.
+
+## Dashboard Gallery
+
+### 1. Dashboard Overview
+![OSII Dashboard Overview](docs/images/screenshots/01-dashboard-overview.png)
+
+### 2. Repository Statistics
+![Repository Statistics](docs/images/screenshots/02-repository-statistics.png)
+
+### 3. Issue Analytics
+![Issue Analytics](docs/images/screenshots/03-issue-analytics.png)
+
+### 4. Issue Explorer
+![Issue Explorer](docs/images/screenshots/04-issue-explorer.png)
